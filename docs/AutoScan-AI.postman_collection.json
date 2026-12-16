@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "AutoScan AI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for AutoScan AI Backend & FastAPI AI Microservice"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "aiUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Login Demo Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"demo@autoscan.ai\",\n  \"password\": \"DemoPass123!\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Vehicles - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehicles"
+      }
+    },
+    {
+      "name": "Inspections - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inspections"
+      }
+    },
+    {
+      "name": "Repair Prices - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/repair-prices"
+      }
+    },
+    {
+      "name": "AI Service - Health",
+      "request": {
+        "method": "GET",
+        "url": "{{aiUrl}}/health"
+      }
+    },
+    {
+      "name": "AI Service - Model Info",
+      "request": {
+        "method": "GET",
+        "url": "{{aiUrl}}/model-info"
+      }
+    }
+  ]
+}
